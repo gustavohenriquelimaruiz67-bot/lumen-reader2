@@ -1,0 +1,335 @@
+{
+  "format": "lumen-pack",
+  "version": 1,
+  "publication": {
+    "id": "lumen.guide.en",
+    "title": "Lumen Reader Guide",
+    "shortTitle": "Guide",
+    "kind": "manual",
+    "year": 2026,
+    "lang": "en",
+    "version": 1,
+    "color": "#6C8CFF",
+    "description": "How to use the app: content, reading, notes, media, backup and the Glass look."
+  },
+  "documents": [
+    {
+      "key": "welcome",
+      "title": "Welcome to Lumen Reader",
+      "group": "Getting started",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "A reader built for your content"
+        },
+        {
+          "type": "para",
+          "text": "Lumen Reader is a reading and study app. It does not ship third-party publications: you choose what to read, either by importing files or by connecting a catalog that you set up yourself."
+        },
+        {
+          "type": "para",
+          "text": "The app is organized into five tabs on the bottom bar. Tap each one to explore."
+        },
+        {
+          "type": "list",
+          "text": "Home: continue reading, recent items, favorites and news.\nBible: chapters grouped by book, with text loaded on demand.\nLibrary: publications and media, filtered by type and language.\nMeetings: the material for the selected week.\nPersonal study: notes, tags and playlists."
+        },
+        {
+          "type": "para",
+          "text": "On any screen, the magnifier icon opens search. Settings live in the Home menu."
+        }
+      ]
+    },
+    {
+      "key": "content",
+      "title": "How content gets into the app",
+      "group": "Getting started",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Packs"
+        },
+        {
+          "type": "para",
+          "text": "A pack is a JSON file in the lumen-pack format. It describes one publication, its documents and, optionally, audio, video or image files hosted at an https address."
+        },
+        {
+          "type": "para",
+          "text": "To install one, open the Library and tap the import icon, or open the file directly from another app. Lumen Reader validates the content before writing anything and tells you why if a file is invalid."
+        },
+        {
+          "type": "heading",
+          "text": "Catalogs"
+        },
+        {
+          "type": "para",
+          "text": "A catalog is a JSON index that lists available packs. In Settings, under content, open Catalogs and add the https address of yours. The app syncs the list, shows what is installed or outdated, and downloads only what you ask for."
+        },
+        {
+          "type": "para",
+          "text": "The exact format of both files is described in the project docs folder, in PACK_FORMAT and CATALOG_FORMAT."
+        },
+        {
+          "type": "heading",
+          "text": "Updates without losing anything"
+        },
+        {
+          "type": "para",
+          "text": "When a publication is updated, your notes, highlights and bookmarks stay in place, because they are tied to the publication and document rather than to the text itself."
+        }
+      ]
+    },
+    {
+      "key": "bible",
+      "title": "The Bible tab",
+      "group": "Getting started",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Text on demand"
+        },
+        {
+          "type": "para",
+          "text": "All 1,189 chapters appear in the list right away. The text of each chapter is fetched the first time you open it and kept on the device; after that it opens even without internet."
+        },
+        {
+          "type": "para",
+          "text": "The text comes from the public service bible-api.com. That service limits the number of requests, so the app waits a few seconds between one new chapter and the next. If a chapter fails, tap try again."
+        },
+        {
+          "type": "heading",
+          "text": "Translations"
+        },
+        {
+          "type": "para",
+          "text": "Under Catalogs, in the translations section, you can add other translations the service offers. Each translation is an independent publication with its own notes and highlights."
+        },
+        {
+          "type": "para",
+          "text": "In the reader menu, the other translation option opens the same chapter in another version you have installed."
+        }
+      ]
+    },
+    {
+      "key": "reading",
+      "title": "Reading, highlighting and taking notes",
+      "group": "Reading",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Selecting passages"
+        },
+        {
+          "type": "para",
+          "text": "Press and hold a paragraph or verse to start selecting. With a selection active, a simple tap adds or removes passages. The action bar appears at the bottom of the screen."
+        },
+        {
+          "type": "heading",
+          "text": "Highlight colors"
+        },
+        {
+          "type": "para",
+          "text": "The bar offers six colors. Choosing one applies the highlight to every selected passage; the clear button removes it. Colors adapt to the light and dark themes."
+        },
+        {
+          "type": "heading",
+          "text": "Notes"
+        },
+        {
+          "type": "para",
+          "text": "The note button opens the editor already linked to the passage. Write a title and body, choose a color and add tags. If you leave with unsaved changes, the app asks whether to discard them."
+        },
+        {
+          "type": "heading",
+          "text": "Bookmarks"
+        },
+        {
+          "type": "para",
+          "text": "Each publication has ten bookmark slots. When you bookmark a passage you pick the slot; the bookmark list takes you straight back to the saved spot."
+        },
+        {
+          "type": "heading",
+          "text": "Footnotes"
+        },
+        {
+          "type": "para",
+          "text": "When a paragraph has a footnote, an indicator appears next to it. Tap it to open the content in a panel.",
+          "footnotes": [
+            "This is an example footnote. It opens in a glass panel at the bottom of the screen."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Text appearance"
+        },
+        {
+          "type": "para",
+          "text": "In the reader header, the text icon opens size, line spacing and typeface settings with a live preview. These settings apply to every publication."
+        },
+        {
+          "type": "heading",
+          "text": "Previous and next"
+        },
+        {
+          "type": "para",
+          "text": "At the end of each document there are buttons to go to the previous or next one. The app remembers where you stopped and resumes from there next time."
+        }
+      ]
+    },
+    {
+      "key": "personal",
+      "title": "Personal study",
+      "group": "Reading",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Notes and tags"
+        },
+        {
+          "type": "para",
+          "text": "The Personal study tab gathers all of your notes. Use the search field at the top to filter by words and the tags to filter by subject. Pressing and holding a tag opens its page, where you can rename or delete it."
+        },
+        {
+          "type": "para",
+          "text": "Deleting a tag does not delete notes; they simply stop having that tag."
+        },
+        {
+          "type": "heading",
+          "text": "Playlists"
+        },
+        {
+          "type": "para",
+          "text": "A playlist joins audio, video and images. Each item can have a start and end point, and an action for when it ends: continue, stop or freeze the last frame."
+        },
+        {
+          "type": "para",
+          "text": "You can export a playlist as a file and import it on another device that has the same media."
+        },
+        {
+          "type": "heading",
+          "text": "History and bookmarks"
+        },
+        {
+          "type": "para",
+          "text": "The history shortcut shows what you opened recently, and the bookmarks shortcut groups everything by publication. Both can be cleared at any time."
+        }
+      ]
+    },
+    {
+      "key": "media",
+      "title": "Audio and video",
+      "group": "Media",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "The player"
+        },
+        {
+          "type": "para",
+          "text": "The player plays audio, video and images in a queue. It has controls to pause, jump back or forward ten seconds, go to the previous or next item, change speed and choose repeat: off, whole queue or one item."
+        },
+        {
+          "type": "para",
+          "text": "For video the app offers full screen and, on Android, picture in picture. Playback stops when you leave the player screen."
+        },
+        {
+          "type": "heading",
+          "text": "Downloads"
+        },
+        {
+          "type": "para",
+          "text": "Remote media items can be downloaded for offline use. By default the app only downloads on Wi-Fi; you can allow mobile data in Settings. Offline mode blocks all network access."
+        },
+        {
+          "type": "heading",
+          "text": "Your own files"
+        },
+        {
+          "type": "para",
+          "text": "In a playlist, choose add files to bring audio, video or images from the device or the gallery. These items stay in your library and can be renamed or deleted."
+        }
+      ]
+    },
+    {
+      "key": "search",
+      "title": "Search",
+      "group": "Media",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Where it looks"
+        },
+        {
+          "type": "para",
+          "text": "Search finds text passages, publications, notes and media. Text results are grouped by document, with the term highlighted."
+        },
+        {
+          "type": "para",
+          "text": "Use the filter chips to see only one kind of result, and the scope to limit the search to one publication. Recent searches are kept and can be erased in Settings."
+        }
+      ]
+    },
+    {
+      "key": "data",
+      "title": "Backup and privacy",
+      "group": "Data",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Everything stays on the device"
+        },
+        {
+          "type": "para",
+          "text": "Notes, highlights, bookmarks, history and settings live in a local database. The app has no account, sends none of your data to any server and uses no trackers."
+        },
+        {
+          "type": "para",
+          "text": "The only network connections are the ones you trigger: downloading a pack, syncing a catalog, downloading media, opening a link and fetching chapters of the Bible text."
+        },
+        {
+          "type": "heading",
+          "text": "Backup"
+        },
+        {
+          "type": "para",
+          "text": "In Settings, export a backup file with your notes, highlights, bookmarks, tags and playlists. To restore, choose the file from the same menu. Restoring replaces the current data, and the app warns you first."
+        },
+        {
+          "type": "heading",
+          "text": "Clear everything"
+        },
+        {
+          "type": "para",
+          "text": "Also in Settings you can erase history, recent searches and the cache, and reset settings to their defaults."
+        }
+      ]
+    },
+    {
+      "key": "glass",
+      "title": "The Glass look",
+      "group": "Data",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Translucent glass on Android"
+        },
+        {
+          "type": "para",
+          "text": "Every surface in the app uses a glass effect: a translucent fill, a soft luminous border, a light shadow and rounded corners. Real blur is applied over the app background when the device supports it."
+        },
+        {
+          "type": "para",
+          "text": "On simpler devices, or if you prefer, the app swaps blur for a solid fill with the same look."
+        },
+        {
+          "type": "heading",
+          "text": "Settings"
+        },
+        {
+          "type": "list",
+          "text": "Reduce transparency: makes surfaces more opaque and easier to read.\nBlur strength: controls how strong the effect is.\nHaptics: turns tactile feedback on touch on or off.\nTheme: light, dark or follow the system."
+        }
+      ]
+    }
+  ]
+}

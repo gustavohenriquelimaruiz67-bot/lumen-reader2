@@ -1,0 +1,36 @@
+{
+  "format": "lumen-catalog",
+  "version": 1,
+  "title": "Catálogo de exemplo",
+  "updatedAt": "2026-12-01",
+  "publications": [
+    {
+      "id": "exemplo.livro.pt",
+      "title": "Livro de exemplo",
+      "shortTitle": "Exemplo",
+      "kind": "book",
+      "lang": "pt",
+      "year": 2026,
+      "version": 1,
+      "description": "Troque este item por um pack seu (veja docs/PACK_FORMAT.md).",
+      "color": "#6C8CFF",
+      "packUrl": "packs/exemplo.livro.pt.json"
+    }
+  ],
+  "media": [],
+  "news": [
+    {
+      "id": "boas-vindas",
+      "title": "Catálogo conectado",
+      "body": "Se você está lendo isto, a sincronização do catálogo funcionou.",
+      "date": "2026-12-01"
+    }
+  ],
+  "daily": [
+    {
+      "date": "12-06",
+      "ref": "Lumen Reader",
+      "text": "Um passo curto por dia chega mais longe que um salto raro."
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "format": "lumen-pack",
+  "version": 1,
+  "publication": {
+    "id": "lumen.guide.pt",
+    "title": "Guia do Lumen Reader",
+    "shortTitle": "Guia",
+    "kind": "manual",
+    "year": 2026,
+    "lang": "pt",
+    "version": 1,
+    "color": "#6C8CFF",
+    "description": "Como usar o app: conteúdo, leitura, notas, mídia, backup e o visual Glass."
+  },
+  "documents": [
+    {
+      "key": "welcome",
+      "title": "Bem-vindo ao Lumen Reader",
+      "group": "Primeiros passos",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Um leitor feito para o seu conteúdo"
+        },
+        {
+          "type": "para",
+          "text": "O Lumen Reader é um aplicativo de leitura e estudo. Ele não traz publicações de terceiros embutidas: você escolhe o que ler, importando arquivos ou ligando um catálogo que você mesmo configura."
+        },
+        {
+          "type": "para",
+          "text": "O app é organizado em cinco abas na barra inferior. Toque em cada uma para explorar."
+        },
+        {
+          "type": "list",
+          "text": "Início: continuar a leitura, itens recentes, favoritos e novidades.\nBíblia: capítulos organizados por livro, com texto carregado sob demanda.\nBiblioteca: publicações e mídia, com filtros por tipo e idioma.\nReuniões: o material da semana selecionada.\nEstudo pessoal: notas, etiquetas e listas de reprodução."
+        },
+        {
+          "type": "para",
+          "text": "Em qualquer tela, o ícone de lupa abre a pesquisa. As configurações ficam no menu da tela inicial."
+        }
+      ]
+    },
+    {
+      "key": "content",
+      "title": "Como o conteúdo chega ao app",
+      "group": "Primeiros passos",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Pacotes (packs)"
+        },
+        {
+          "type": "para",
+          "text": "Um pacote é um arquivo JSON no formato lumen-pack. Ele descreve uma publicação, seus documentos e, opcionalmente, arquivos de áudio, vídeo ou imagem hospedados em algum endereço https."
+        },
+        {
+          "type": "para",
+          "text": "Para instalar, abra a Biblioteca e toque no ícone de importar, ou abra o arquivo diretamente a partir de outro app. O Lumen Reader valida o conteúdo antes de gravar qualquer coisa e mostra o motivo se o arquivo estiver inválido."
+        },
+        {
+          "type": "heading",
+          "text": "Catálogos"
+        },
+        {
+          "type": "para",
+          "text": "Um catálogo é um índice JSON que lista pacotes disponíveis. Em Configurações, na seção de conteúdo, abra Catálogos e adicione o endereço https do seu. O app sincroniza a lista, mostra o que está instalado ou desatualizado e baixa apenas o que você pedir."
+        },
+        {
+          "type": "para",
+          "text": "O formato exato dos dois arquivos está descrito na pasta docs do projeto, nos arquivos PACK_FORMAT e CATALOG_FORMAT."
+        },
+        {
+          "type": "heading",
+          "text": "Atualizações sem perder nada"
+        },
+        {
+          "type": "para",
+          "text": "Ao atualizar uma publicação, suas notas, marcações e marcadores continuam no lugar, porque ficam ligados à publicação e ao documento, e não ao texto em si."
+        }
+      ]
+    },
+    {
+      "key": "bible",
+      "title": "A aba Bíblia",
+      "group": "Primeiros passos",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Texto sob demanda"
+        },
+        {
+          "type": "para",
+          "text": "Os 1.189 capítulos aparecem na lista logo de início. O texto de cada capítulo é buscado quando você o abre pela primeira vez e fica guardado no aparelho; a partir daí, ele abre mesmo sem internet."
+        },
+        {
+          "type": "para",
+          "text": "O texto vem do serviço público bible-api.com. Esse serviço limita a quantidade de pedidos, por isso o app espera alguns segundos entre um capítulo novo e outro. Se um capítulo falhar, toque em tentar novamente."
+        },
+        {
+          "type": "heading",
+          "text": "Traduções"
+        },
+        {
+          "type": "para",
+          "text": "Em Catálogos, na seção de traduções, você pode adicionar outras traduções que o serviço ofereça. Cada tradução é uma publicação independente, com as suas próprias notas e marcações."
+        },
+        {
+          "type": "para",
+          "text": "No menu da tela de leitura, a opção de outra tradução abre o mesmo capítulo em outra versão que você tenha instalado."
+        }
+      ]
+    },
+    {
+      "key": "reading",
+      "title": "Lendo, marcando e anotando",
+      "group": "Leitura",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Selecionar trechos"
+        },
+        {
+          "type": "para",
+          "text": "Pressione e segure um parágrafo ou versículo para começar a selecionar. Com a seleção ativa, um toque simples adiciona ou remove trechos. A barra de ações aparece na parte de baixo da tela."
+        },
+        {
+          "type": "heading",
+          "text": "Cores de marcação"
+        },
+        {
+          "type": "para",
+          "text": "A barra oferece seis cores. Escolher uma cor aplica a marcação a todos os trechos selecionados; o botão de limpar remove a marcação. As cores se adaptam ao tema claro e escuro."
+        },
+        {
+          "type": "heading",
+          "text": "Notas"
+        },
+        {
+          "type": "para",
+          "text": "O botão de nota abre o editor já ligado ao trecho. Escreva um título, o texto, escolha uma cor e adicione etiquetas. Ao sair com alterações pendentes, o app pergunta se você quer descartar."
+        },
+        {
+          "type": "heading",
+          "text": "Marcadores"
+        },
+        {
+          "type": "para",
+          "text": "Há dez posições de marcador por publicação. Ao marcar um trecho, você escolhe a posição; a lista de marcadores leva direto de volta ao ponto salvo."
+        },
+        {
+          "type": "heading",
+          "text": "Notas de rodapé"
+        },
+        {
+          "type": "para",
+          "text": "Quando um parágrafo tem nota de rodapé, aparece um indicador ao lado dele. Toque nele para abrir o conteúdo em um painel.",
+          "footnotes": [
+            "Este é um exemplo de nota de rodapé. Ela abre em um painel de vidro na parte de baixo da tela."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Aparência do texto"
+        },
+        {
+          "type": "para",
+          "text": "No cabeçalho da leitura, o ícone de texto abre o ajuste de tamanho, espaçamento entre linhas e tipo de fonte, com uma prévia ao vivo. Esses ajustes valem para todas as publicações."
+        },
+        {
+          "type": "heading",
+          "text": "Anterior e próximo"
+        },
+        {
+          "type": "para",
+          "text": "No fim de cada documento há botões para ir ao anterior ou ao próximo. O app lembra a posição em que você parou e retoma de lá na próxima vez."
+        }
+      ]
+    },
+    {
+      "key": "personal",
+      "title": "Estudo pessoal",
+      "group": "Leitura",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Notas e etiquetas"
+        },
+        {
+          "type": "para",
+          "text": "A aba Estudo pessoal reúne todas as suas notas. Use a busca no topo para filtrar por palavras e as etiquetas para filtrar por assunto. Segurar uma etiqueta abre a página dela, onde é possível renomear ou excluir."
+        },
+        {
+          "type": "para",
+          "text": "Excluir uma etiqueta não apaga as notas; elas só deixam de ter aquela etiqueta."
+        },
+        {
+          "type": "heading",
+          "text": "Listas de reprodução"
+        },
+        {
+          "type": "para",
+          "text": "Uma lista junta áudios, vídeos e imagens. Cada item pode ter um trecho inicial e final, e uma ação para o fim: continuar, parar ou congelar o último quadro."
+        },
+        {
+          "type": "para",
+          "text": "Você pode exportar uma lista como arquivo e importá-la em outro aparelho que tenha a mesma mídia."
+        },
+        {
+          "type": "heading",
+          "text": "Histórico e marcadores"
+        },
+        {
+          "type": "para",
+          "text": "O atalho de histórico mostra o que você abriu recentemente, e o de marcadores agrupa tudo por publicação. Ambos podem ser limpos a qualquer momento."
+        }
+      ]
+    },
+    {
+      "key": "media",
+      "title": "Áudio e vídeo",
+      "group": "Mídia",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "O player"
+        },
+        {
+          "type": "para",
+          "text": "O player toca áudio, vídeo e imagens em fila. Há controles para pausar, voltar ou avançar dez segundos, alternar para o item anterior ou próximo, mudar a velocidade e escolher a repetição: desligada, toda a fila ou um item."
+        },
+        {
+          "type": "para",
+          "text": "Em vídeo, o app oferece tela cheia e, no Android, imagem em imagem. A reprodução para quando você sai da tela do player."
+        },
+        {
+          "type": "heading",
+          "text": "Downloads"
+        },
+        {
+          "type": "para",
+          "text": "Itens de mídia remotos podem ser baixados para uso sem internet. Por padrão o app só baixa com Wi-Fi; você pode permitir dados móveis em Configurações. O modo offline impede qualquer acesso à rede."
+        },
+        {
+          "type": "heading",
+          "text": "Seus próprios arquivos"
+        },
+        {
+          "type": "para",
+          "text": "Em uma lista de reprodução, escolha adicionar arquivos para trazer áudio, vídeo ou imagens do aparelho ou da galeria. Esses itens ficam na sua biblioteca e podem ser renomeados ou excluídos."
+        }
+      ]
+    },
+    {
+      "key": "search",
+      "title": "Pesquisa",
+      "group": "Mídia",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Onde procurar"
+        },
+        {
+          "type": "para",
+          "text": "A pesquisa encontra trechos de texto, publicações, notas e mídia. Os resultados de texto aparecem agrupados por documento, com o termo destacado."
+        },
+        {
+          "type": "para",
+          "text": "Use as fichas de filtro para ver só um tipo de resultado, e o escopo para limitar a busca a uma publicação. As buscas recentes ficam guardadas e podem ser apagadas em Configurações."
+        }
+      ]
+    },
+    {
+      "key": "data",
+      "title": "Backup e privacidade",
+      "group": "Dados",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Tudo fica no aparelho"
+        },
+        {
+          "type": "para",
+          "text": "Notas, marcações, marcadores, histórico e configurações ficam em um banco de dados local. O app não tem conta, não envia seus dados a nenhum servidor e não usa rastreadores."
+        },
+        {
+          "type": "para",
+          "text": "As únicas conexões de rede são as que você provoca: baixar um pacote, sincronizar um catálogo, baixar mídia, abrir um link e buscar capítulos do texto bíblico."
+        },
+        {
+          "type": "heading",
+          "text": "Backup"
+        },
+        {
+          "type": "para",
+          "text": "Em Configurações, exporte um arquivo de backup com suas notas, marcações, marcadores, etiquetas e listas. Para restaurar, escolha o arquivo no mesmo menu. A restauração substitui os dados atuais, e o app avisa antes."
+        },
+        {
+          "type": "heading",
+          "text": "Limpar tudo"
+        },
+        {
+          "type": "para",
+          "text": "Também em Configurações você pode apagar o histórico, as buscas recentes, o cache e restaurar as configurações padrão."
+        }
+      ]
+    },
+    {
+      "key": "glass",
+      "title": "O visual Glass",
+      "group": "Dados",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Vidro translúcido no Android"
+        },
+        {
+          "type": "para",
+          "text": "Todas as superfícies do app usam um efeito de vidro: preenchimento translúcido, borda luminosa suave, sombra leve e cantos arredondados. O desfoque real é aplicado sobre o fundo do app quando o aparelho suporta."
+        },
+        {
+          "type": "para",
+          "text": "Em aparelhos mais simples, ou se você preferir, o app troca o desfoque por um preenchimento sólido com o mesmo visual."
+        },
+        {
+          "type": "heading",
+          "text": "Ajustes"
+        },
+        {
+          "type": "list",
+          "text": "Reduzir transparência: deixa as superfícies mais opacas e mais fáceis de ler.\nIntensidade do desfoque: controla a força do efeito.\nVibração: liga ou desliga o retorno tátil ao tocar.\nTema: claro, escuro ou acompanhar o sistema."
+        }
+      ]
+    }
+  ]
+}

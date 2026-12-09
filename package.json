@@ -1,0 +1,51 @@
+{
+  "name": "lumen-reader",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "prebuild": "expo prebuild --platform android",
+    "prebuild:clean": "expo prebuild --platform android --clean",
+    "typecheck": "tsc --noEmit",
+    "doctor": "expo-doctor",
+    "align": "expo install --fix",
+    "verify": "node scripts/verify.mjs",
+    "check": "npm run verify && npm run typecheck",
+    "build:apk": "node scripts/build-apk.mjs",
+    "build:apk:clean": "node scripts/build-apk.mjs --clean",
+    "build:apk:cloud": "node scripts/build-apk.mjs --cloud"
+  },
+  "dependencies": {
+    "@expo/vector-icons": "^15.0.0",
+    "expo": "~58.0.0",
+    "expo-blur": "~58.0.6",
+    "expo-clipboard": "~58.0.0",
+    "expo-constants": "~58.0.0",
+    "expo-document-picker": "~58.0.0",
+    "expo-file-system": "~58.0.15",
+    "expo-haptics": "~58.0.0",
+    "expo-image-picker": "~58.0.0",
+    "expo-linear-gradient": "~58.0.0",
+    "expo-linking": "~58.0.0",
+    "expo-localization": "~58.0.0",
+    "expo-network": "~58.0.0",
+    "expo-router": "~58.0.0",
+    "expo-sharing": "~58.0.0",
+    "expo-splash-screen": "~58.0.0",
+    "expo-sqlite": "~58.0.0",
+    "expo-status-bar": "~58.0.0",
+    "expo-system-ui": "~58.0.0",
+    "expo-video": "~58.0.14",
+    "expo-web-browser": "~58.0.0",
+    "react": "^19.2.0",
+    "react-native": "~0.88.0",
+    "react-native-safe-area-context": "*",
+    "react-native-screens": "*"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.0",
+    "typescript": "~5.9.2"
+  }
+}

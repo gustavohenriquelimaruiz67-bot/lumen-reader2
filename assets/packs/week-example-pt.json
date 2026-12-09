@@ -1,0 +1,95 @@
+{
+  "format": "lumen-pack",
+  "version": 1,
+  "publication": {
+    "id": "lumen.week.example",
+    "title": "Semana de exemplo",
+    "shortTitle": "Exemplo",
+    "kind": "weekly",
+    "year": 2026,
+    "lang": "pt",
+    "version": 1,
+    "color": "#38BDF8",
+    "weekStart": "auto",
+    "description": "Modelo de pacote semanal. Sempre aparece na semana atual da aba Reuniões."
+  },
+  "documents": [
+    {
+      "key": "how",
+      "title": "Como funciona a aba Reuniões",
+      "group": "Esta semana",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Um pacote por semana"
+        },
+        {
+          "type": "para",
+          "text": "Pacotes semanais carregam uma data de início, sempre uma segunda-feira. A aba Reuniões usa essa data para agrupar tudo o que pertence à mesma semana: textos e mídia."
+        },
+        {
+          "type": "para",
+          "text": "Este pacote usa o valor automático. Isso significa que, sempre que o app abre, ele se encaixa na semana atual, e você pode testar a navegação por semanas sem precisar de conteúdo externo."
+        },
+        {
+          "type": "list",
+          "text": "Use as setas no topo para ver semanas anteriores ou posteriores.\nToque em uma ficha de data para ir direto a ela.\nSe houver mídia na semana, reproduza tudo de uma vez ou crie uma lista."
+        }
+      ]
+    },
+    {
+      "key": "sample",
+      "title": "Roteiro de leitura em três partes",
+      "group": "Esta semana",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Parte 1 — Observar"
+        },
+        {
+          "type": "para",
+          "text": "Leia o trecho escolhido uma vez, sem pressa. Selecione uma frase que chame a atenção e aplique uma cor. O objetivo é apenas notar o que está ali."
+        },
+        {
+          "type": "heading",
+          "text": "Parte 2 — Perguntar"
+        },
+        {
+          "type": "para",
+          "text": "Escreva uma nota ligada ao trecho com duas perguntas: o que isto significa no contexto? O que isto muda no meu dia?"
+        },
+        {
+          "type": "quote",
+          "text": "Uma boa pergunta vale mais do que uma resposta apressada."
+        },
+        {
+          "type": "heading",
+          "text": "Parte 3 — Guardar"
+        },
+        {
+          "type": "para",
+          "text": "Use um marcador para voltar a este ponto na semana seguinte e adicione uma etiqueta à nota, como revisar ou aplicar, para encontrá-la depois em Estudo pessoal."
+        }
+      ]
+    },
+    {
+      "key": "build",
+      "title": "Criando o seu pacote semanal",
+      "group": "Para quem publica",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Campos importantes"
+        },
+        {
+          "type": "list",
+          "text": "publication.kind: use o valor weekly.\npublication.weekStart: uma data ISO de segunda-feira, ou auto para a semana atual.\nmedia: cada item pode trazer o próprio weekStart; sem ele, herda o do pacote."
+        },
+        {
+          "type": "para",
+          "text": "A descrição completa do formato está na pasta docs do projeto, no arquivo PACK_FORMAT."
+        }
+      ]
+    }
+  ]
+}

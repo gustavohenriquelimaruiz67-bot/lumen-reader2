@@ -1,0 +1,77 @@
+{
+  "expo": {
+    "name": "Lumen Reader",
+    "slug": "lumen-reader",
+    "version": "1.0.0",
+    "scheme": "lumenreader",
+    "orientation": "default",
+    "icon": "./assets/images/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#0B1020",
+    "android": {
+      "package": "app.lumen.reader",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#0B1020"
+      },
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.WAKE_LOCK"
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "category": ["DEFAULT", "BROWSABLE"],
+          "data": [{ "scheme": "lumenreader" }]
+        },
+        {
+          "action": "VIEW",
+          "category": ["DEFAULT"],
+          "data": [
+            { "scheme": "content", "mimeType": "audio/*" },
+            { "scheme": "content", "mimeType": "video/*" },
+            { "scheme": "content", "mimeType": "application/json" },
+            { "scheme": "content", "mimeType": "text/plain" },
+            { "scheme": "content", "mimeType": "text/markdown" },
+            { "scheme": "file", "mimeType": "audio/*" },
+            { "scheme": "file", "mimeType": "video/*" }
+          ]
+        }
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#0B1020"
+        }
+      ],
+      "expo-sqlite",
+      "expo-localization",
+      [
+        "expo-video",
+        { "supportsBackgroundPlayback": true, "supportsPictureInPicture": true }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permite escolher imagens e vídeos para suas playlists.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}

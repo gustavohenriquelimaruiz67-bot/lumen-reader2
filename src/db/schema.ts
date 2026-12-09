@@ -1,0 +1,178 @@
+// SQLite schema. Each entry in MIGRATIONS is applied once, in order, and the
+// version is tracked with PRAGMA user_version.
+//
+// User data (marks, bookmarks, notes, history) points to documents through the
+// stable triple (pubId, docKey, blockIdx) instead of row ids, so it survives a
+// publication being updated, deleted or re-installed.
+
+export const MIGRATIONS: string[] = [
+  /* v1 */ `
+CREATE TABLE IF NOT EXISTS Meta (
+  key TEXT PRIMARY KEY NOT NULL,
+  value TEXT
+);
+
+CREATE TABLE IF NOT EXISTS Publication (
+  id TEXT PRIMARY KEY NOT NULL,
+  title TEXT NOT NULL,
+  shortTitle TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  year INTEGER,
+  lang TEXT NOT NULL DEFAULT 'pt',
+  description TEXT NOT NULL DEFAULT '',
+  color TEXT NOT NULL DEFAULT '#6C8CFF',
+  source TEXT NOT NULL DEFAULT 'imported',
+  sourceUrl TEXT,
+  version INTEGER NOT NULL DEFAULT 1,
+  size INTEGER NOT NULL DEFAULT 0,
+  installedAt INTEGER NOT NULL,
+  favorite INTEGER NOT NULL DEFAULT 0,
+  openCount INTEGER NOT NULL DEFAULT 0,
+  weekStart TEXT
+);
+
+CREATE TABLE IF NOT EXISTS Document (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  pubId TEXT NOT NULL REFERENCES Publication(id) ON DELETE CASCADE,
+  key TEXT NOT NULL,
+  ord INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  kind TEXT NOT NULL DEFAULT 'article',
+  book INTEGER,
+  chapter INTEGER,
+  grp TEXT,
+  UNIQUE (pubId, key)
+);
+CREATE INDEX IF NOT EXISTS idx_document_pub ON Document (pubId, ord);
+
+CREATE TABLE IF NOT EXISTS Block (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  docId INTEGER NOT NULL REFERENCES Document(id) ON DELETE CASCADE,
+  idx INTEGER NOT NULL,
+  type TEXT NOT NULL,
+  num INTEGER,
+  text TEXT NOT NULL,
+  footnotes TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_block_doc ON Block (docId, idx);
+
+CREATE TABLE IF NOT EXISTS UserMark (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  pubId TEXT NOT NULL,
+  docKey TEXT NOT NULL,
+  blockIdx INTEGER NOT NULL,
+  color INTEGER NOT NULL DEFAULT 0,
+  createdAt INTEGER NOT NULL,
+  UNIQUE (pubId, docKey, blockIdx)
+);
+
+CREATE TABLE IF NOT EXISTS Bookmark (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  pubId TEXT NOT NULL,
+  docKey TEXT NOT NULL,
+  blockIdx INTEGER NOT NULL DEFAULT 0,
+  slot INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  snippet TEXT NOT NULL DEFAULT '',
+  createdAt INTEGER NOT NULL,
+  UNIQUE (pubId, slot)
+);
+
+CREATE TABLE IF NOT EXISTS Note (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  guid TEXT NOT NULL UNIQUE,
+  pubId TEXT,
+  docKey TEXT,
+  blockIdx INTEGER,
+  title TEXT NOT NULL DEFAULT '',
+  content TEXT NOT NULL DEFAULT '',
+  color INTEGER NOT NULL DEFAULT 0,
+  createdAt INTEGER NOT NULL,
+  updatedAt INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_note_location ON Note (pubId, docKey);
+
+CREATE TABLE IF NOT EXISTS Tag (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  createdAt INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS TagMap (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  tagId INTEGER NOT NULL REFERENCES Tag(id) ON DELETE CASCADE,
+  noteId INTEGER NOT NULL REFERENCES Note(id) ON DELETE CASCADE,
+  UNIQUE (tagId, noteId)
+);
+
+CREATE TABLE IF NOT EXISTS Playlist (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  createdAt INTEGER NOT NULL,
+  updatedAt INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS PlaylistItem (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  playlistId INTEGER NOT NULL REFERENCES Playlist(id) ON DELETE CASCADE,
+  ord INTEGER NOT NULL,
+  kind TEXT NOT NULL,
+  title TEXT NOT NULL,
+  uri TEXT NOT NULL,
+  thumb TEXT,
+  durationMs INTEGER NOT NULL DEFAULT 0,
+  startMs INTEGER NOT NULL DEFAULT 0,
+  endMs INTEGER NOT NULL DEFAULT 0,
+  endAction TEXT,
+  mediaId TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_playlistitem ON PlaylistItem (playlistId, ord);
+
+CREATE TABLE IF NOT EXISTS Media (
+  id TEXT PRIMARY KEY NOT NULL,
+  pubId TEXT,
+  kind TEXT NOT NULL,
+  title TEXT NOT NULL,
+  url TEXT NOT NULL,
+  thumb TEXT,
+  durationMs INTEGER NOT NULL DEFAULT 0,
+  size INTEGER NOT NULL DEFAULT 0,
+  lang TEXT NOT NULL DEFAULT 'pt',
+  grp TEXT,
+  weekStart TEXT,
+  localUri TEXT,
+  addedAt INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS History (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  pubId TEXT NOT NULL,
+  docKey TEXT NOT NULL,
+  blockIdx INTEGER,
+  title TEXT NOT NULL,
+  openedAt INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_history_time ON History (openedAt DESC);
+
+CREATE TABLE IF NOT EXISTS SearchHistory (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  query TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS News (
+  id TEXT PRIMARY KEY NOT NULL,
+  title TEXT NOT NULL,
+  body TEXT NOT NULL DEFAULT '',
+  url TEXT,
+  date TEXT NOT NULL,
+  read INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS DailyEntry (
+  date TEXT PRIMARY KEY NOT NULL,
+  ref TEXT NOT NULL,
+  text TEXT NOT NULL
+);
+`,
+];
